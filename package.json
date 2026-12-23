@@ -1,0 +1,13 @@
+{
+  "name": "krikbuzz-live",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test --test-concurrency=1 test/*.test.js",
+    "load": "node test/load.js"
+  },
+  "dependencies": { "ws": "^8.18.0" }
+}

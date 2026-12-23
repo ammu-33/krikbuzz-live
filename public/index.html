@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Krikbuzz Live</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>Krikbuzz Live</h1>
+    <span id="status" role="status">Connecting…</span>
+  </header>
+  <main>
+    <section class="board" aria-label="Scoreboard">
+      <p id="teams">Loading match…</p>
+      <p id="score">–</p>
+      <p id="meta"></p>
+      <div id="summary" hidden></div>
+    </section>
+    <p id="error" role="alert" hidden></p>
+
+    <form id="auth" class="card">
+      <h2>Log in to predict and chat</h2>
+      <label>Name (for sign up) <input name="name" autocomplete="name" maxlength="40"></label>
+      <label>Email <input name="email" type="email" required autocomplete="email"></label>
+      <label>Password <input name="password" type="password" required minlength="6" autocomplete="current-password"></label>
+      <div class="row"><button name="mode" value="login">Log in</button><button name="mode" value="signup">Sign up</button></div>
+    </form>
+    <p id="who" hidden><span></span> <button id="logout" type="button">Log out</button></p>
+
+    <nav aria-label="Sections">
+      <button data-tab="feed" aria-pressed="true">Balls</button>
+      <button data-tab="predict" aria-pressed="false">Predict</button>
+      <button data-tab="chat" aria-pressed="false">Chat</button>
+      <button data-tab="ask" aria-pressed="false">Ask</button>
+    </nav>
+
+    <section id="feed" class="card">
+      <h2>Ball by ball</h2>
+      <p class="empty">Waiting for the next ball…</p>
+      <ul id="balls" aria-live="polite"></ul>
+    </section>
+
+    <section id="predict" class="card" hidden>
+      <h2 id="openOver">Next over</h2>
+      <div class="row" id="buckets"><button>0-5</button><button>6-10</button><button>11+</button></div>
+      <p id="predictMsg" role="status"></p>
+      <h2>Leaderboard</h2>
+      <p class="empty">No points yet. Be the first to predict.</p>
+      <ol id="leaders"></ol>
+    </section>
+
+    <section id="chat" class="card" hidden>
+      <h2>Fan chat</h2>
+      <p class="empty">No messages yet.</p>
+      <ul id="messages" aria-live="polite"></ul>
+      <form id="chatForm" class="row"><input name="text" aria-label="Message" maxlength="200" required><button>Send</button></form>
+    </section>
+
+    <section id="ask" class="card" hidden>
+      <h2>Ask the match</h2>
+      <form id="askForm" class="row"><input name="question" aria-label="Question" placeholder="Who is the top scorer?" maxlength="200" required><button>Ask</button></form>
+      <p id="answer" role="status"></p>
+    </section>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
