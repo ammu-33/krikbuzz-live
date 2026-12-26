@@ -4,7 +4,7 @@ import { createServer } from 'node:http';
 import { WebSocket } from 'ws';
 import { createApp } from '../server/app.js';
 import { points, scorecard, bucketFor } from '../server/cricket.js';
-import { numbersAreGrounded, REFUSAL } from '../server/ai.js';
+import { numbersAreGrounded, answerQuestion, REFUSAL } from '../server/ai.js';
 import { readToken, createToken } from '../server/auth.js';
 
 let app, base, fan, admin;
@@ -133,4 +133,22 @@ test('a slow AI never delays the ball, and bad AI numbers are dropped', async ()
   assert.notEqual(ai.engine.last('demo').commentary, reply);
   assert.equal(ball.seq, 1);
   ai.close(); fake.close();
+});
+
+test('a malformed WebSocket address does not crash the server', async () => {
+  const { connect } = await import('node:net');
+  await new Promise((resolve) => {
+    const s = connect(app.server.address().port, 'localhost', () =>
+      s.write('GET // HTTP/1.1\r\nHost: x\r\nConnection: Upgrade\r\nUpgrade: websocket\r\n\r\n'));
+    s.on('error', () => {});
+    s.on('close', resolve);
+    s.resume();
+  });
+  assert.equal((await api('/api/health')).status, 200);
+});
+
+test('a player name inside another word is not a match', () => {
+  const card = { batters: { Om: 7 }, bowlers: {} };
+  assert.equal(answerQuestion('how many runs came from boundaries', card), REFUSAL);
+  assert.equal(answerQuestion('how many runs has Om scored', card), 'Om has 7 runs.');
 });

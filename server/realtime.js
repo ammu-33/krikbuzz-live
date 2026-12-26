@@ -5,7 +5,9 @@ export function createRealtime(server, engine, matchIds) {
   const wss = new WebSocketServer({ noServer: true, maxPayload: 1024 });
 
   server.on('upgrade', (req, socket, head) => {
-    const url = new URL(req.url, 'http://localhost');
+    let url;
+    // A malformed address must not crash the server.
+    try { url = new URL(req.url, 'http://localhost'); } catch { return socket.destroy(); }
     const matchId = url.searchParams.get('matchId');
     if (url.pathname !== '/ws' || !matchIds.includes(matchId)) return socket.destroy();
     wss.handleUpgrade(req, socket, head, (ws) => {

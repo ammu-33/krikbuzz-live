@@ -55,7 +55,8 @@ export function answerQuestion(question, card) {
     const [name, wickets] = best(card.bowlers);
     return `${name} has the most wickets: ${wickets} in this innings.`;
   }
-  const player = Object.keys(card.batters).find((n) => q.includes(n.toLowerCase()));
+  const player = Object.keys(card.batters)
+    .find((n) => new RegExp(`\\b${n.toLowerCase()}\\b`).test(q)); // whole word: "Om" is not in "from"
   if (player && q.includes('runs')) return `${player} has ${card.batters[player]} runs.`;
   if (/(what('s| is) the score|current score)/.test(q)) {
     return `The score is ${card.runs}/${card.wickets} after ${card.overs} overs.`;
